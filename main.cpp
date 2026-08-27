@@ -1,12 +1,15 @@
+//
 #include <stdio.h>
 #include <stdlib.h>
-#if defined(WIN32)
-//#  pragma comment(linker, "/subsystem:\"windows\" /entry:\"mainCRTStartup\"")
-#  pragma comment(lib, "glew32.lib")
-#  include "glew.h"
-#  include "glut.h"
-#  include "glext.h"
+
+#if defined(_WIN32)
+#  define _USE_MATH_DEFINES
+#  define _CRT_SECURE_NO_WARNINGS
+#  include <GL/glew.h>
+#  include <GL/glut.h>
+#  include <GL/glext.h>
 #elif defined(__APPLE__) || defined(MACOSX)
+#  define GL_SILENCE_DEPRECATION
 #  include <GLUT/glut.h>
 #else
 #  define GL_GLEXT_PROTOTYPES
@@ -14,8 +17,8 @@
 #endif
 
 /*
- ** シェーダのソースプログラムの読み込みに使う関数
- */
+** シェーダのソースプログラムの読み込みに使う関数
+*/
 extern int readShaderSource(GLuint shader, const char *file);
 extern void printShaderInfoLog(GLuint shader);
 extern void printProgramInfoLog(GLuint program);
