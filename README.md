@@ -98,34 +98,53 @@
 ### 6.1 頂点バッファオブジェクト (VBO) へのデータ転送
 
 ```cpp
-/* 頂点バッファオブジェクトの作成とメモリ領域の確保 */
+/* 頂点バッファオブジェクトを１つ作る */
 glGenBuffers(1, &buffer);
-glBindBuffer(GL_ARRAY_BUFFER, buffer);
-glBufferData(GL_ARRAY_BUFFER, sizeof (Position) * 4, NULL, GL_STATIC_DRAW);
 
-/* メモリ空間にマップして頂点位置を直接書き込む */
-position = (Position *)glMapBuffer(GL_ARRAY_BUFFER, GL_WRITE_ONLY);
-position[0][0] =  0.9f; position[0][1] =  0.9f;
-position[1][0] = -0.9f; position[1][1] =  0.9f;
-position[2][0] = -0.9f; position[2][1] = -0.9f;
-position[3][0] =  0.9f; position[3][1] = -0.9f;
+/* 頂点バッファオブジェクトに４頂点分のメモリ領域を確保する */
+glBindBuffer(GL_ARRAY_BUFFER, buffer);
+glBufferData(GL_ARRAY_BUFFER, sizeof(Position) * 4, NULL, GL_STATIC_DRAW);
+
+/* 頂点バッファオブジェクトのメモリをプログラムのメモリ空間にマップする */
+position = (Position*)glMapBuffer(GL_ARRAY_BUFFER, GL_WRITE_ONLY);
+
+/* 頂点バッファオブジェクトのメモリにデータを書き込む */
+position[0][0] = 0.9f;
+position[0][1] = 0.9f;
+position[1][0] = -0.9f;
+position[1][1] = 0.9f;
+position[2][0] = -0.9f;
+position[2][1] = -0.9f;
+position[3][0] = 0.9f;
+position[3][1] = -0.9f;
+
+/* 頂点バッファオブジェクトのメモリをプログラムのメモリ空間から切り離す */
 glUnmapBuffer(GL_ARRAY_BUFFER);
+
+/* index が 0 の attribute 変数に頂点バッファオブジェクトの場所と書式を設定する */
+glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, 0);
+
+/* 頂点バッファオブジェクトを解放する */
 glBindBuffer(GL_ARRAY_BUFFER, 0);
 ```
 
 ### 6.2 図形の描画
 
 ```cpp
-/* シェーダプログラムの適用 */
+/* 画面クリア */
+glClear(GL_COLOR_BUFFER_BIT);
+
+/* シェーダプログラムを適用する */
 glUseProgram(gl2Program);
 
-/* attribute 変数に VBO を割り当てて描画 */
-glEnableVertexAttribArray(0);
+/* 頂点バッファオブジェクトとして buffer を指定する */
 glBindBuffer(GL_ARRAY_BUFFER, buffer);
-glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, 0);
+
+/* 図形を描く */
 glDrawArrays(GL_LINE_LOOP, 0, 4);
 
-/* 後始末 */
+/* 頂点バッファオブジェクトを解放する */
 glBindBuffer(GL_ARRAY_BUFFER, 0);
-glDisableVertexAttribArray(0);
+
+glFlush();
 ```
