@@ -4,7 +4,7 @@
 
 このプログラムは、**頂点バッファオブジェクト (VBO: Vertex Buffer Object)** と **GLSL シェーダ** を用いて、GPU 上に頂点データを確保・転送し、折れ線図形（`GL_LINE_LOOP`）を描画する基本的な手順を学ぶための、学生向けのサンプルプログラムです。本プログラムは、以下のブログ記事の解説に沿って学習を進めるための雛形として提供されています。
 
-- [第４回 図形の描画](https://tokoik.github.io/blog/今風%20opengl%20の使い方/2009/08/28/glsl.html)
+- [第４回 図形の描画](https://tokoik.github.io/blog/2009-08-28.html)
 
 従来の `glBegin()` / `glEnd()` による即時モード描画を使わず、VBO (`glGenBuffers`, `glBindBuffer`, `glBufferData`, `glMapBuffer`) と `glVertexAttribPointer` を用いて頂点情報を GPU に送り、`glDrawArrays` で描画します。
 
